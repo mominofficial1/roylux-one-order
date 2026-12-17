@@ -67,7 +67,7 @@ npx -y firebase-tools@14.26.0 emulators:exec --project roylux-one-order --only a
 ## Backend Deployment & Known Limitations
 - **GitHub Actions CI/CD:** The workflow definition is stored at `docs/github-actions-ci-deploy.yml` (move it to `.github/workflows/ci-deploy.yml` after authenticating GitHub CLI with `workflow` scope via `gh auth refresh -h github.com -s workflow`). It validates PRs (`npm ci`, `typecheck`, `lint`, `test:unit`, `build`) and deploys `web/dist` to Firebase Hosting on pushes to `main` (fork-protected). Deploy Cloud Functions + Firestore rules/indexes first from a trusted environment:
   ```bash
-  npx -y firebase-tools@latest deploy --only firestore,functions --project roylux-one-order
+  npx -y firebase-tools@latest deploy --only firestore,functions --project roylux-one-order-5113e
   ```
 - **Demo Scope:** Fictional customer presets, sample sizes (`M`/`L`/`XL`), cash-on-delivery simulation, and zero delivery fee.
 - **Anonymous Identity:** Anonymous Firebase Auth binds a checkout to the browser's persistent `uid`; clearing site data starts a new anonymous session.

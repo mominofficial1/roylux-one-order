@@ -17,7 +17,7 @@ if (getApps().length === 0) {
 
 const db = getFirestore();
 
-const REGION = 'asia-south1';
+const REGION = 'us-central1';
 
 const CALLABLE_OPTS = {
   region: REGION,

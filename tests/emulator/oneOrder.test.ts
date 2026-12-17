@@ -29,7 +29,7 @@ function createClient(name: string) {
     );
   const auth = getAuth(app);
   const db = getClientDb(app);
-  const fns = getFunctions(app, 'asia-south1');
+  const fns = getFunctions(app, 'us-central1');
   if (!existing) {
     connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
     connectFirestoreEmulator(db, '127.0.0.1', 8080);
