@@ -1,0 +1,24 @@
+{
+  "name": "roylux-one-order",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "web",
+    "functions"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=web",
+    "build": "npm run build --workspace=shared && npm run build --workspace=functions && npm run build --workspace=web",
+    "lint": "npm run build --workspace=shared && npm run lint --workspace=shared && npm run lint --workspace=functions && npm run lint --workspace=web",
+    "typecheck": "npm run build --workspace=shared && npm run typecheck --workspace=shared && npm run typecheck --workspace=functions && npm run typecheck --workspace=web",
+    "test:unit": "npm run test --workspace=shared",
+    "emulators": "npx -y firebase-tools@latest emulators:start --only auth,firestore,functions,hosting"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "firebase": "^13.5.1",
+    "firebase-admin": "^14.7.0",
+    "tsx": "^4.23.16"
+  }
+}

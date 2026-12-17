@@ -1,0 +1,36 @@
+:root {
+  --bg-paper: #F7F4EC;
+  --bg-tint: #DBE6DE;
+  --ink-primary: #171A18;
+  --ink-muted: #565B54;
+  --divider: #D8D6CC;
+  --accent-citron: #D9FA58;
+  --accent-citron-hover: #CEF244;
+  --swatch-active: #183E32;
+
+  --surface-card: #FAF8F3;
+  --surface-elevated: #FFFFFF;
+  --danger-ink: #8E1F2F;
+  --danger-bg: #FCEEEF;
+  --ok-ink: #144930;
+  --ok-bg: #E1EFE6;
+
+  --font-display: 'Space Grotesk', 'Nirmala UI', system-ui, -apple-system, sans-serif;
+  --font-ui: 'Manrope', 'Nirmala UI', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+
+  --header-desktop: 72px;
+  --header-mobile: 56px;
+  --canvas-max: 1320px;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+}
