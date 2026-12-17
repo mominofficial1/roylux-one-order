@@ -65,7 +65,7 @@ npx -y firebase-tools@14.26.0 emulators:exec --project roylux-one-order --only a
 - `tests/e2e/storefront.spec.ts`: **6 / 6** passed across `360px`, `390px`, `768px`, `1440px`, keyboard/`Esc`/reduced-motion/`/proof` reload & back nav, offline guard, refresh recovery, and `/proof` 10-call burst + second purchase.
 
 ## Backend Deployment & Known Limitations
-- **GitHub Actions CI/CD:** `.github/workflows/ci-deploy.yml` validates PRs (`npm ci`, `typecheck`, `lint`, `test:unit`, `build`) and deploys `web/dist` to Firebase Hosting on pushes to `main` (fork-protected). Deploy Cloud Functions + Firestore rules/indexes first from a trusted environment:
+- **GitHub Actions CI/CD:** The workflow definition is stored at `docs/github-actions-ci-deploy.yml` (move it to `.github/workflows/ci-deploy.yml` after authenticating GitHub CLI with `workflow` scope via `gh auth refresh -h github.com -s workflow`). It validates PRs (`npm ci`, `typecheck`, `lint`, `test:unit`, `build`) and deploys `web/dist` to Firebase Hosting on pushes to `main` (fork-protected). Deploy Cloud Functions + Firestore rules/indexes first from a trusted environment:
   ```bash
   npx -y firebase-tools@latest deploy --only firestore,functions --project roylux-one-order
   ```
