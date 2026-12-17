@@ -3,8 +3,8 @@
 A compact, full-stack demo storefront and idempotency lab built around one invariant: **one confirmed checkout intent can create at most one durable order**, even under rapid double-clicks, slow networks, refreshes, or client retries.
 
 ## Links
-- **Storefront:** _(pending Firebase deployment — see Deployment Status below)_
-- **One Order Lab (`/proof`):** _(pending Firebase deployment)_
+- **Storefront:** _(pending Blaze upgrade on `roylux-one-order-5113e` — verified locally via Firebase Emulator Suite)_
+- **One Order Lab (`/proof`):** _(pending Blaze upgrade on `roylux-one-order-5113e` — verified locally via Firebase Emulator Suite)_
 - **Repository:** `https://github.com/mominofficial1/roylux-one-order`
 
 ## Screenshots
@@ -59,16 +59,20 @@ VITE_USE_EMULATORS=true npm run build --workspace=web
 npx -y firebase-tools@14.26.0 emulators:exec --project roylux-one-order --only auth,firestore,functions,hosting "node --import tsx --test tests/emulator/oneOrder.test.ts && npx playwright test"
 ```
 
-### Observed Local Verification Results
+### Observed Local Verification Results (`us-central1` / `roylux-one-order-5113e`)
 - `npm run test:unit`: **4 / 4** passed (`@roylux/shared` validation & formatting).
 - `tests/emulator/oneOrder.test.ts`: **4 / 4** passed (20 concurrent `beginCheckout` + 20 parallel `placeOrder` converging to 1 order, `startNewCheckout` second purchase + old replay, edit-vs-placement race + lab isolation, unauthenticated/cross-owner/bad-digest/tamper/Firestore-rules rejections).
-- `tests/e2e/storefront.spec.ts`: **6 / 6** passed across `360px`, `390px`, `768px`, `1440px`, keyboard/`Esc`/reduced-motion/`/proof` reload & back nav, offline guard, refresh recovery, and `/proof` 10-call burst + second purchase.
+- `tests/e2e/storefront.spec.ts`: **6 / 6** passed across `360px`, `390px`, `768px`, `1440px`, `1:1` hero aspect ratio check, keyboard/`Esc`/reduced-motion/`/proof` reload & back nav, offline guard, refresh recovery, and `/proof` 10-call burst + second purchase.
 
 ## Backend Deployment & Known Limitations
-- **GitHub Actions CI/CD:** The workflow definition is stored at `docs/github-actions-ci-deploy.yml` (move it to `.github/workflows/ci-deploy.yml` after authenticating GitHub CLI with `workflow` scope via `gh auth refresh -h github.com -s workflow`). It validates PRs (`npm ci`, `typecheck`, `lint`, `test:unit`, `build`) and deploys `web/dist` to Firebase Hosting on pushes to `main` (fork-protected). Deploy Cloud Functions + Firestore rules/indexes first from a trusted environment:
+- **Provisioned on `roylux-one-order-5113e` (Spark):** Web App registered, Anonymous Authentication enabled, Cloud Firestore `(default)` (`nam5`) created with deny-all `firestore.rules` and `firestore.indexes.json` deployed.
+- **Why Cloud Functions / Live Hosting Are Not Deployed on Spark:** 2nd gen Cloud Functions (`us-central1`) require the Firebase **Blaze** (pay-as-you-go) plan to enable `artifactregistry.googleapis.com` and `cloudbuild.googleapis.com`. Per project rules, no insecure client-side Firestore fallback or mock is deployed to live Hosting. Once upgraded to Blaze (usage within free tier remains \$0/month), deploy with:
   ```bash
   npx -y firebase-tools@latest deploy --only firestore,functions --project roylux-one-order-5113e
+  npm run build --workspace=web
+  npx -y firebase-tools@latest deploy --only hosting --project roylux-one-order-5113e
   ```
+- **GitHub Actions CI/CD:** The workflow definition is stored at `docs/github-actions-ci-deploy.yml` (move it to `.github/workflows/ci-deploy.yml` after authenticating GitHub CLI with `workflow` scope via `gh auth refresh -h github.com -s workflow`). It validates PRs (`npm ci`, `typecheck`, `lint`, `test:unit`, `build`) and deploys `web/dist` to Firebase Hosting on pushes to `main` (fork-protected).
 - **Demo Scope:** Fictional customer presets, sample sizes (`M`/`L`/`XL`), cash-on-delivery simulation, and zero delivery fee.
 - **Anonymous Identity:** Anonymous Firebase Auth binds a checkout to the browser's persistent `uid`; clearing site data starts a new anonymous session.
 - **Blaze Requirement:** Deploying 2nd gen Cloud Functions requires Firebase **Blaze** (pay-as-you-go) billing on the target Firebase project.
