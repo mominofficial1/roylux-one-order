@@ -15,10 +15,12 @@
     "test:unit": "npm run test --workspace=shared",
     "emulators": "npx -y firebase-tools@latest emulators:start --only auth,firestore,functions,hosting"
   },
+  "dependencies": {
+    "firebase-admin": "^13.2.0"
+  },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
     "firebase": "^13.5.1",
-    "firebase-admin": "^14.7.0",
     "tsx": "^4.23.16"
   }
 }
