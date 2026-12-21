@@ -3,18 +3,44 @@ import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
 
 function parseServiceAccount() {
-  const rawJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim();
-  if (rawJson) {
-    return JSON.parse(rawJson);
+  let raw = process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim();
+  if (!raw) {
+    const rawBase64 = process.env.FIREBASE_SERVICE_ACCOUNT_BASE64?.trim();
+    if (rawBase64) {
+      raw = Buffer.from(rawBase64, 'base64').toString('utf8').trim();
+    }
   }
 
-  const rawBase64 = process.env.FIREBASE_SERVICE_ACCOUNT_BASE64?.trim();
-  if (rawBase64) {
-    const decoded = Buffer.from(rawBase64, 'base64').toString('utf8');
-    return JSON.parse(decoded);
+  if (!raw) {
+    return null;
   }
 
-  return null;
+  // Strip accidental surrounding quotes from env-var paste
+  if (
+    (raw.startsWith("'") && raw.endsWith("'")) ||
+    (raw.startsWith('"') && raw.endsWith('"') && !raw.startsWith('"{'))
+  ) {
+    raw = raw.slice(1, -1).trim();
+  }
+
+  // If the entire JSON was double-stringified (e.g. "{\"type\":...}")
+  if (raw.startsWith('"{') && raw.endsWith('}"')) {
+    raw = JSON.parse(raw);
+    if (typeof raw === 'object' && raw !== null) {
+      return raw;
+    }
+  }
+
+  // If the user accidentally copied without outer braces (starts with "type":)
+  if (!raw.startsWith('{') && raw.startsWith('"type"')) {
+    raw = `{${raw}${raw.endsWith('}') ? '' : '}'}`;
+  }
+
+  const parsed = JSON.parse(raw);
+  if (typeof parsed.private_key === 'string') {
+    parsed.private_key = parsed.private_key.replace(/\\n/g, '\n');
+  }
+  return parsed;
 }
 
 export function isFirebaseConfigured() {

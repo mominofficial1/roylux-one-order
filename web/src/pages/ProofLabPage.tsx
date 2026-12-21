@@ -295,13 +295,13 @@ export const ProofLabPage: React.FC<ProofLabPageProps> = ({ onBackToShop }) => {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
         <div>
           <div className="mono" style={{ fontSize: '0.8125rem', color: 'var(--ink-muted)' }}>
-            ONE ORDER LAB · ISOLATED SAMPLE NAMESPACE
+            ONE ORDER VERIFICATION
           </div>
           <h1 className="product-title" style={{ marginTop: 4 }}>
             Can you make it order twice?
           </h1>
           <p style={{ margin: '6px 0 0', color: 'var(--ink-muted)', fontSize: '0.9375rem' }}>
-            These tests use sample data in an isolated namespace and never place a customer order.
+            Verify that concurrent requests, retries, and lost responses still create exactly one order.
           </p>
         </div>
 

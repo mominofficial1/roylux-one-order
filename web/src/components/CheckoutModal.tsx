@@ -94,7 +94,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
     const trimmed = customerLabel.trim();
     if (trimmed.length < 2 || trimmed.length > 80) {
-      setCustomerError('Enter a sample name (2–80 characters) or click Use sample details.');
+      setCustomerError('Enter a valid name (2–80 characters).');
       customerInputRef.current?.focus();
       return;
     }
@@ -111,10 +111,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       <div className="dialog-head">
         <div>
           <h1 id="checkout-dialog-title" className="dialog-title">
-            {receipt ? 'Order Receipt' : 'Review Demo Order'}
+            {receipt ? 'Order Receipt' : 'Review Order'}
           </h1>
           <div style={{ fontSize: '0.75rem', color: 'var(--ink-muted)' }}>
-            Demo store · Cash on delivery simulation · No real charge
+            Cash on delivery · Free shipping across Bangladesh
           </div>
         </div>
         <button
@@ -153,7 +153,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   <source srcSet="/images/roylux-crown-dark.webp" type="image/webp" />
                   <img src="/images/roylux-crown-dark.png" alt="" width={18} height={18} className="crown-mark" />
                 </picture>
-                <span>{state.recovered ? 'We found your order' : 'Confirmed · One durable order'}</span>
+                <span>{state.recovered ? 'We found your order' : 'Order confirmed'}</span>
               </span>
               <span className="mono">{receipt.orderId}</span>
             </div>
@@ -168,7 +168,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <span className="mono">{formatDhakaTime(receipt.createdAtIso)}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8125rem', color: 'var(--ink-muted)' }}>
-                <span>Sample Recipient</span>
+                <span>Recipient</span>
                 <span>{receipt.customerLabel}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8125rem', color: 'var(--ink-muted)' }}>
@@ -215,7 +215,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </div>
 
               <div className="receipt-perforation">
-                <span>Total (Demo COD)</span>
+                <span>Total (Cash on delivery)</span>
                 <span className="mono" style={{ fontSize: '1.125rem' }}>
                   {formatBdt(receipt.totalMinor)}
                 </span>
@@ -263,14 +263,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 );
               })}
               <div style={{ borderTop: '1px dashed var(--divider)', paddingTop: 8, display: 'flex', justifyContent: 'space-between', fontSize: '0.875rem' }}>
-                <span style={{ color: 'var(--ink-muted)' }}>Demo delivery fee</span>
-                <span className="mono">৳0 (Sample)</span>
+                <span style={{ color: 'var(--ink-muted)' }}>Delivery</span>
+                <span className="mono">Free</span>
               </div>
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--ink-muted)' }}>
-                Fictional Demo Recipient
+                Delivery details
               </span>
               <button
                 type="button"
@@ -282,13 +282,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   onApplySamplePreset();
                 }}
               >
-                Use sample details
+                Autofill
               </button>
             </div>
 
             <div className="field">
               <label htmlFor="sample-customer" className="field-label">
-                Sample Customer Name
+                Full name
               </label>
               <input
                 ref={customerInputRef}
@@ -316,7 +316,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
             <div className="field">
               <label htmlFor="sample-delivery" className="field-label">
-                Sample Delivery Area (Cash on Delivery Demo)
+                Delivery area
               </label>
               <select
                 id="sample-delivery"
@@ -403,7 +403,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               ? isSlowSaving
                 ? 'Still checking…'
                 : 'Saving your order…'
-              : `Place demo order · ${formatBdt(displayTotalMinor)}`}
+              : `Place order · ${formatBdt(displayTotalMinor)}`}
           </button>
         )}
       </div>

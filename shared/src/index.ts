@@ -105,20 +105,20 @@ export interface DeliveryChoice {
 export const DELIVERY_CHOICES: readonly DeliveryChoice[] = [
   {
     id: 'dhaka-sample',
-    label: 'Dhaka Sample Hub (Demo)',
-    area: 'Dhanmondi 27, Dhaka (Sample)',
+    label: 'Dhaka Metro',
+    area: 'Dhanmondi 27, Dhaka',
     feeMinor: 0,
   },
   {
     id: 'chattogram-sample',
-    label: 'Chattogram Sample Hub (Demo)',
-    area: 'GEC Circle, Chattogram (Sample)',
+    label: 'Chattogram',
+    area: 'GEC Circle, Chattogram',
     feeMinor: 0,
   },
   {
     id: 'pickup-sample',
-    label: 'Studio Pickup (Demo)',
-    area: 'Banani Road 11, Dhaka (Sample)',
+    label: 'Studio Pickup',
+    area: 'Banani Road 11, Dhaka',
     feeMinor: 0,
   },
 ] as const;
@@ -139,19 +139,19 @@ export interface SampleCustomerPreset {
 export const SAMPLE_CUSTOMERS: readonly SampleCustomerPreset[] = [
   {
     id: 'sample-ayesha',
-    name: 'Ayesha Rahman (Sample)',
+    name: 'Ayesha Rahman',
     area: 'House 14, Road 6, Dhanmondi, Dhaka',
     deliveryChoice: 'dhaka-sample',
   },
   {
     id: 'sample-tanvir',
-    name: 'Tanvir Hasan (Sample)',
+    name: 'Tanvir Hasan',
     area: 'Block C, Banani, Dhaka',
     deliveryChoice: 'pickup-sample',
   },
   {
     id: 'sample-nadia',
-    name: 'Nadia Karim (Sample)',
+    name: 'Nadia Karim',
     area: 'Nasirabad Housing Society, Chattogram',
     deliveryChoice: 'chattogram-sample',
   },
@@ -284,7 +284,7 @@ export function normalizeCustomerLabel(value: unknown): string {
   }
   const trimmed = value.trim().replace(/\s+/g, ' ');
   if (trimmed.length < 2 || trimmed.length > 80) {
-    throw new ValidationError('Sample customer label must be 2–80 characters.');
+    throw new ValidationError('Customer name must be 2–80 characters.');
   }
   return trimmed;
 }

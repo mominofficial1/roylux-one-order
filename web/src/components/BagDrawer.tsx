@@ -197,7 +197,7 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
             <span className="mono">{formatBdt(subtotalMinor)}</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.875rem' }}>
-            <span style={{ color: 'var(--ink-muted)' }}>Demo delivery fee</span>
+            <span style={{ color: 'var(--ink-muted)' }}>Delivery</span>
             <span className="mono">৳0</span>
           </div>
           <div

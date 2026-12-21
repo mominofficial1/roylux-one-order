@@ -75,10 +75,24 @@ export default async function handler(req, res) {
   }
 
   if (action === 'health' && req.method === 'GET') {
+    const configured = isFirebaseConfigured();
+    let credentialReady = false;
+    let credentialError = null;
+    if (configured) {
+      try {
+        getAdminServices();
+        credentialReady = true;
+      } catch (err) {
+        credentialError =
+          err instanceof Error ? err.message : 'Unable to initialize Firebase Admin credentials.';
+      }
+    }
     sendJson(res, 200, {
-      ok: true,
+      ok: configured ? credentialReady : true,
       backend: 'vercel-serverless',
-      configured: isFirebaseConfigured(),
+      configured,
+      credentialReady,
+      ...(credentialError ? { credentialError } : {}),
     });
     return;
   }

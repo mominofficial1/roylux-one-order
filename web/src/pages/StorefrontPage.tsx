@@ -211,7 +211,7 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
               </picture>
               <span>RoyLux / {activeItem.index}</span>
             </span>
-            <span className="demo-notice">Demo store · No payment</span>
+            <span className="demo-notice">Free delivery · COD</span>
           </div>
 
           <h1 className="product-title">{activeItem.name}</h1>
@@ -256,7 +256,7 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
 
           <div className="control-group" role="radiogroup" aria-label="Size">
             <div className="control-label">
-              <span>Size (Sample)</span>
+              <span>Size</span>
               <span className="mono">{selectedSize}</span>
             </div>
             <div className="size-row">
@@ -369,7 +369,7 @@ export const StorefrontPage: React.FC<StorefrontPageProps> = ({
             {activeItem.index} · {activeItem.colourName} ({selectedSize})
           </span>
           <span className="mobile-sticky-price">
-            {formatBdt(activeItem.unitPriceMinor * quantity)} · Demo
+            {formatBdt(activeItem.unitPriceMinor * quantity)}
           </span>
         </div>
         <button
