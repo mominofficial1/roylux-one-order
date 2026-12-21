@@ -15,10 +15,10 @@ function parseServiceAccount() {
     return null;
   }
 
-  // Strip accidental surrounding quotes from env-var paste
+  // Strip accidental surrounding quotes from env-var paste (but not bare "type": ... fragments)
   if (
     (raw.startsWith("'") && raw.endsWith("'")) ||
-    (raw.startsWith('"') && raw.endsWith('"') && !raw.startsWith('"{'))
+    (raw.startsWith('"') && raw.endsWith('"') && !raw.startsWith('"{') && !raw.startsWith('"type"'))
   ) {
     raw = raw.slice(1, -1).trim();
   }
