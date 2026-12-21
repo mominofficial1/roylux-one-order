@@ -6,7 +6,6 @@
   "outputDirectory": "web/dist",
   "functions": {
     "api/[action].mjs": {
-      "runtime": "nodejs22.x",
       "maxDuration": 15,
       "includeFiles": "functions/lib/**"
     }
